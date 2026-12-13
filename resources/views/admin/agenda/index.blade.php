@@ -37,7 +37,7 @@
                 <tr>
                     <td class="fw-semibold">#{{ $item->id_agenda }}</td>
                     <td>
-                        <img src="{{ $item->gambar ? asset($item->gambar) : 'https://placehold.co/80x55?text=No+Img' }}"
+                        <img src="{{ $item->gambar ? (str_starts_with($item->gambar, 'data:') ? $item->gambar : asset($item->gambar)) : 'https://placehold.co/80x55?text=No+Img' }}"
                              alt="{{ $item->nama_kegiatan }}"
                              class="rounded-2 object-fit-cover"
                              style="width:72px;height:48px;">

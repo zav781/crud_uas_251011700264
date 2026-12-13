@@ -112,7 +112,7 @@
                 @foreach($agendas as $item)
                 <div class="col-md-6 col-lg-4 agenda-item">
                     <div class="card agenda-card h-100 bg-white">
-                        <img src="{{ $item->gambar ? asset($item->gambar) : 'https://placehold.co/600x400/1d4ed8/ffffff?text=Agenda+Kegiatan' }}"
+                        <img src="{{ $item->gambar ? (str_starts_with($item->gambar, 'data:') ? $item->gambar : asset($item->gambar)) : 'https://placehold.co/600x400/1d4ed8/ffffff?text=Agenda+Kegiatan' }}"
                              alt="{{ $item->nama_kegiatan }}" class="agenda-img">
                         <div class="card-body d-flex flex-column p-4">
                             <div class="mb-2">
@@ -144,7 +144,7 @@
                 <div class="modal fade" id="detailModal{{ $item->id_agenda }}" tabindex="-1">
                     <div class="modal-dialog modal-dialog-centered">
                         <div class="modal-content border-0 rounded-4 overflow-hidden">
-                            <img src="{{ $item->gambar ? asset($item->gambar) : 'https://placehold.co/600x400/1d4ed8/ffffff?text=Agenda+Kegiatan' }}"
+                            <img src="{{ $item->gambar ? (str_starts_with($item->gambar, 'data:') ? $item->gambar : asset($item->gambar)) : 'https://placehold.co/600x400/1d4ed8/ffffff?text=Agenda+Kegiatan' }}"
                                  class="w-100" style="max-height:240px; object-fit:cover;" alt="{{ $item->nama_kegiatan }}">
                             <div class="modal-body p-4">
                                 <span class="date-badge mb-2">

@@ -5,7 +5,6 @@
     <title>Laporan Data Agenda Kegiatan — 251011700264</title>
     <style>
         @page { size: A4 portrait; margin: 15mm; }
-
         body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #1e293b; margin: 0; padding: 20px; }
         .actions { margin-bottom: 16px; display: flex; gap: 10px; }
         .btn { padding: 8px 16px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; text-decoration: none; font-size: 13px; }
@@ -58,7 +57,7 @@
                 <td>#{{ $item->id_agenda }}</td>
                 <td>
                     @if($item->gambar)
-                        <img src="{{ asset($item->gambar) }}" class="thumb" alt="{{ $item->nama_kegiatan }}">
+                        <img src="{{ (str_starts_with($item->gambar, 'data:') ? $item->gambar : asset($item->gambar)) }}" class="thumb" alt="{{ $item->nama_kegiatan }}">
                     @else
                         -
                     @endif

@@ -20,9 +20,11 @@ class AppServiceProvider extends ServiceProvider
                 if (!Schema::hasTable('agendas')) {
                     Artisan::call('migrate', ['--force' => true]);
                     Artisan::call('db:seed', ['--force' => true]);
+                } elseif (Schema::getColumnType('agendas', 'gambar') !== 'longtext') {
+                    Artisan::call('migrate', ['--force' => true]);
                 }
             } catch (\Throwable $e) {
-                // Abaikan jika koneksi DB belum siap saat build
+                
             }
         }
     }

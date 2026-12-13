@@ -5,7 +5,7 @@
 @section('content')
 <div class="card card-clean bg-white p-4" style="max-width: 720px;">
     @if($agenda->gambar)
-        <img src="{{ asset($agenda->gambar) }}" alt="{{ $agenda->nama_kegiatan }}"
+        <img src="{{ (str_starts_with($agenda->gambar, 'data:') ? $agenda->gambar : asset($agenda->gambar)) }}" alt="{{ $agenda->nama_kegiatan }}"
              class="rounded-3 mb-4 w-100 object-fit-cover" style="max-height:300px;">
     @endif
     <table class="table table-bordered">

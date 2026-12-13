@@ -41,7 +41,7 @@
             <label class="form-label fw-semibold">Ganti Gambar (Opsional)</label>
             @if($agenda->gambar)
                 <div class="mb-2">
-                    <img src="{{ asset($agenda->gambar) }}" alt="{{ $agenda->nama_kegiatan }}" class="rounded-3" style="max-height:140px;">
+                    <img src="{{ (str_starts_with($agenda->gambar, 'data:') ? $agenda->gambar : asset($agenda->gambar)) }}" alt="{{ $agenda->nama_kegiatan }}" class="rounded-3" style="max-height:140px;">
                 </div>
             @endif
             <input type="file" name="gambar" accept="image/*" class="form-control @error('gambar') is-invalid @enderror">

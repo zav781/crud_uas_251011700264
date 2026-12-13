@@ -3,9 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Agenda;
-use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\File;
 
 class AgendaController extends Controller
 {
@@ -45,11 +43,10 @@ class AgendaController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            $dir = public_path('uploads/agenda');
-            File::ensureDirectoryExists($dir);
-            $filename = time() . '_' . uniqid() . '.' . $request->file('gambar')->getClientOriginalExtension();
-            $request->file('gambar')->move($dir, $filename);
-            $validated['gambar'] = 'uploads/agenda/' . $filename;
+            $file = $request->file('gambar');
+            $mime = $file->getMimeType();
+            $base64 = base64_encode(file_get_contents($file->getRealPath()));
+            $validated['gambar'] = 'data:' . $mime . ';base64,' . $base64;
         }
 
         Agenda::create($validated);
@@ -85,14 +82,10 @@ class AgendaController extends Controller
         ]);
 
         if ($request->hasFile('gambar')) {
-            if ($agenda->gambar && File::exists(public_path($agenda->gambar))) {
-                File::delete(public_path($agenda->gambar));
-            }
-            $dir = public_path('uploads/agenda');
-            File::ensureDirectoryExists($dir);
-            $filename = time() . '_' . uniqid() . '.' . $request->file('gambar')->getClientOriginalExtension();
-            $request->file('gambar')->move($dir, $filename);
-            $validated['gambar'] = 'uploads/agenda/' . $filename;
+            $file = $request->file('gambar');
+            $mime = $file->getMimeType();
+            $base64 = base64_encode(file_get_contents($file->getRealPath()));
+            $validated['gambar'] = 'data:' . $mime . ';base64,' . $base64;
         }
 
         $agenda->update($validated);
@@ -102,18 +95,14 @@ class AgendaController extends Controller
 
     public function destroy(Agenda $agenda)
     {
-        if ($agenda->gambar && File::exists(public_path($agenda->gambar))) {
-            File::delete(public_path($agenda->gambar));
-        }
         $agenda->delete();
 
         return redirect()->route('agenda.index')->with('success', 'Data agenda kegiatan berhasil dihapus.');
     }
 
-        public function exportPdf()
+    public function exportPdf()
     {
         $agendas = Agenda::orderBy('tanggal_kegiatan', 'desc')->get();
         return view('admin.agenda.pdf', compact('agendas'));
     }
-
 }
